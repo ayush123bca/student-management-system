@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Student Management System{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if session.user %}
+<div class="nav">
+  <a class="brand" href="{{ url_for('dashboard') }}">&#127891; Student Management System</a>
+  <a class="link {{ 'on' if active=='dash' }}" href="{{ url_for('dashboard') }}">Dashboard</a>
+  <a class="link {{ 'on' if active=='stu' }}" href="{{ url_for('students') }}">Students</a>
+  {% if session.role == 'Administrator' %}<a class="link {{ 'on' if active=='add' }}" href="{{ url_for('add_student') }}">Register</a>{% endif %}
+  <a class="link {{ 'on' if active=='crs' }}" href="{{ url_for('courses') }}">Courses</a>
+  <a class="link {{ 'on' if active=='att' }}" href="{{ url_for('attendance') }}">Attendance</a>
+  <a class="link {{ 'on' if active=='mk' }}" href="{{ url_for('marks') }}">Marks</a>
+  <a class="link {{ 'on' if active=='res' }}" href="{{ url_for('result_search') }}">Reports</a>
+  <div class="right">
+    <span>{{ session.user }} ({{ session.role }})</span>
+    <a href="{{ url_for('change_password') }}">Password</a>
+    <form method="post" action="{{ url_for('logout') }}" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Logout</button>
+    </form>
+  </div>
+</div>
+{% endif %}
+<div class="wrap">
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</div>
+</body>
+</html>

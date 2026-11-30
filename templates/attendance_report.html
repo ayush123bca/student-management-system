@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Attendance Report</h1>
+<div class="card"><form method="get" class="row">
+  <div style="flex:2"><label>Subject</label><select name="subject">{% for x in subjects %}<option value="{{ x.subject_id }}" {{ 'selected' if x.subject_id == subject.subject_id }}>{{ x.subject_name }} ({{ x.course_name }})</option>{% endfor %}</select></div>
+  <div class="auto"><button class="btn">Show</button></div><div class="auto"><a class="btn grey" href="{{ url_for('attendance', subject=subject.subject_id) }}">Mark Attendance</a></div></form></div>
+<div class="card tablewrap"><table><thead><tr><th>Roll No.</th><th>Name</th><th>Present / Classes</th><th>Attendance</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.roll_no }}</td><td><a href="{{ url_for('student_detail', sid=r.student_id) }}">{{ r.full_name }}</a></td><td>{{ r.present }} / {{ r.total }}</td>
+<td>{% if r.pct is not none %}<span class="bar"><i class="{{ 'low' if r.pct < 75 }}" style="width:{{ r.pct }}%"></i></span><span class="{{ 'bad' if r.pct < 75 else 'ok' }}">{{ r.pct }}%</span>{% else %}<span class="muted">no data</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="4" class="muted">No students.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

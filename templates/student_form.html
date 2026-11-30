@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ 'Edit Student' if editing else 'Register New Student' }}</h1>
+<div class="card" style="max-width:780px">
+  {% if errors %}<div class="errors"><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form2">
+      <div><label>Roll Number *</label><input name="roll_no" value="{{ form.roll_no or '' }}" placeholder="e.g. BSC26011" required></div>
+      <div><label>Full Name *</label><input name="full_name" value="{{ form.full_name or '' }}" placeholder="e.g. Jane Doe" required></div>
+      <div><label>Date of Birth</label><input name="dob" type="date" value="{{ form.dob or '' }}"></div>
+      <div><label>Course *</label><select name="course_id">{% for c in courses %}<option value="{{ c.course_id }}" {{ 'selected' if form.course_id|string == c.course_id|string }}>{{ c.course_name }}</option>{% endfor %}</select></div>
+      <div><label>Email</label><input name="email" type="email" value="{{ form.email or '' }}" placeholder="student@example.com"></div>
+      <div><label>Phone (10 digits)</label><input name="phone" value="{{ form.phone or '' }}" placeholder="9876543210" maxlength="10"></div>
+      <div><label>Status</label><select name="status">{% for s in statuses %}<option {{ 'selected' if (form.status or 'Active') == s }}>{{ s }}</option>{% endfor %}</select></div>
+    </div>
+    <div style="margin-top:24px"><button class="btn green">Save Student</button>
+      <a class="btn grey" href="{{ url_for('students') }}">Cancel</a></div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Result Sheets</h1>
+<div class="card tablewrap"><table><thead><tr><th>Roll No.</th><th>Name</th><th>Course</th><th>Report</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.roll_no }}</td><td>{{ r.full_name }}</td><td>{{ r.course_name }}</td><td><a href="{{ url_for('result', sid=r.student_id) }}">Open result sheet</a></td></tr>
+{% else %}<tr><td colspan="4" class="muted">No students yet.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

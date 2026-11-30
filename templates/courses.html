@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Courses and Subjects</h1>
+{% if session.role == 'Administrator' %}
+<div class="grid g2">
+  <div class="card"><h3>Add Course</h3><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="kind" value="course">
+    <label>Course name</label><input name="course_name" placeholder="e.g. B.Sc. Mathematics" required>
+    <label>Duration</label><input name="duration" placeholder="e.g. 3 Years"><div style="margin-top:16px"><button class="btn green">Add Course</button></div></form></div>
+  <div class="card"><h3>Add Subject</h3><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="kind" value="subject">
+    <label>Course</label><select name="course_id">{% for c in courses %}<option value="{{ c.course_id }}">{{ c.course_name }}</option>{% endfor %}</select>
+    <label>Subject name</label><input name="subject_name" placeholder="e.g. Operating Systems" required><div style="margin-top:16px"><button class="btn green">Add Subject</button></div></form></div>
+</div>
+{% endif %}
+{% for d in data %}
+<div class="card"><h3>{{ d.course.course_name }} <span class="muted">({{ d.course.duration or 'duration not set' }}) &middot; {{ d.count }} active student(s)</span></h3>
+  {% if d.subjects %}<ul>{% for s in d.subjects %}<li>{{ s.subject_name }}</li>{% endfor %}</ul>{% else %}<p class="muted">No subjects added yet.</p>{% endif %}</div>
+{% endfor %}
+{% endblock %}

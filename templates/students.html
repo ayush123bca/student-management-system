@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Student Records</h1>
+<div class="card">
+  <form method="get" class="row">
+    <div style="flex:2"><label>Search</label><input name="q" value="{{ text }}" placeholder="Name or roll number..."></div>
+    <div><label>Course</label><select name="course"><option value="">All Courses</option>
+      {% for c in courses %}<option value="{{ c.course_id }}" {{ 'selected' if course == c.course_id|string }}>{{ c.course_name }}</option>{% endfor %}</select></div>
+    <div><label>Status</label><select name="status"><option value="">All</option>
+      {% for s in statuses %}<option {{ 'selected' if status == s }}>{{ s }}</option>{% endfor %}</select></div>
+    <div class="auto"><button class="btn">Search</button></div>
+    <div class="auto"><a class="btn grey" href="{{ url_for('export_students', q=text, course=course, status=status) }}">Export CSV</a></div>
+  </form>
+</div>
+<div class="card tablewrap">
+  <table><thead><tr><th>Roll No.</th><th>Name</th><th>Course</th><th>Phone</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+  {% for r in rows %}
+  <tr><td>{{ r.roll_no }}</td><td>{{ r.full_name }}</td><td>{{ r.course_name }}</td><td>{{ r.phone or '-' }}</td>
+    <td><span class="pill {{ r.status.split()[0] }}">{{ r.status }}</span></td>
+    <td><a href="{{ url_for('student_detail', sid=r.student_id) }}">View</a>
+    {% if session.role == 'Administrator' %} | <a href="{{ url_for('edit_student', sid=r.student_id) }}">Edit</a> |
+      <form class="inline" method="post" action="{{ url_for('toggle_student', sid=r.student_id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button>{{ 'Deactivate' if r.status == 'Active' else 'Activate' }}</button></form>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="6" class="muted">No matching students found.</td></tr>{% endfor %}</tbody></table>
+  <p class="muted">{{ rows|length }} record(s) found.</p>
+</div>
+{% endblock %}

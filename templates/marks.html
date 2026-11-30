@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Enter Marks</h1>
+<div class="card"><form method="get" class="row">
+  <div style="flex:2"><label>Subject</label><select name="subject">{% for x in subjects %}<option value="{{ x.subject_id }}" {{ 'selected' if x.subject_id == subject.subject_id }}>{{ x.subject_name }} ({{ x.course_name }})</option>{% endfor %}</select></div>
+  <div><label>Exam</label><select name="exam">{% for e in exams %}<option {{ 'selected' if e == exam }}>{{ e }}</option>{% endfor %}</select></div>
+  <div class="auto"><button class="btn">Load</button></div></form></div>
+<div class="card tablewrap"><form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="subject" value="{{ subject.subject_id }}"><input type="hidden" name="exam" value="{{ exam }}">
+  <div class="row" style="margin-bottom:14px"><div class="auto"><label>Maximum marks</label><input name="max_marks" value="{{ '%g'|format(max_marks) }}" style="width:120px"></div></div>
+  <table><thead><tr><th>Roll No.</th><th>Student Name</th><th style="width:170px">Marks Obtained</th><th style="width:100px">Percent</th></tr></thead><tbody>
+  {% for st in studs %}{% set m = cur.get(st.student_id) %}
+  <tr><td>{{ st.roll_no }}</td><td>{{ st.full_name }}</td><td><input name="m{{ st.student_id }}" value="{{ '%g'|format(m.marks_obtained) if m else '' }}" style="width:110px" inputmode="decimal"></td>
+  <td>{% if m %}{{ '%.0f'|format(100*m.marks_obtained/m.max_marks) }}%{% endif %}</td></tr>
+  {% else %}<tr><td colspan="4" class="muted">No active students in this course.</td></tr>{% endfor %}</tbody></table>
+  {% if studs %}<p class="muted">Leave a box empty to skip that student. Values must be between 0 and the maximum marks.</p><button class="btn green" name="save" value="1">Save Marks</button>{% endif %}
+</form></div>
+{% endblock %}

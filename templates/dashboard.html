@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="grid g4">
+  <div class="stat"><b>{{ n_students }}</b><span>Active Students</span></div>
+  <div class="stat"><b>{{ n_courses }}</b><span>Courses</span></div>
+  <div class="stat"><b>{{ n_subjects }}</b><span>Subjects</span></div>
+  <div class="stat"><b>{{ '%.1f'|format(avg) }}%</b><span>Average Attendance</span></div>
+</div>
+<div class="grid g2" style="margin-top:20px">
+  <div class="card"><h3>Recently registered students</h3><div class="tablewrap">
+    <table><thead><tr><th>Roll No.</th><th>Name</th><th>Course</th><th>Status</th></tr></thead><tbody>
+    {% for r in recent %}<tr><td>{{ r.roll_no }}</td><td><a href="{{ url_for('student_detail', sid=r.student_id) }}">{{ r.full_name }}</a></td><td>{{ r.course_name }}</td><td><span class="pill {{ r.status.split()[0] }}">{{ r.status }}</span></td></tr>
+    {% else %}<tr><td colspan="4" class="muted">No students yet.</td></tr>{% endfor %}</tbody></table></div></div>
+  <div class="card"><h3>Attendance below 75%</h3>
+    {% if low %}<table><thead><tr><th>Roll No.</th><th>Name</th><th>Attendance</th></tr></thead><tbody>
+    {% for r in low %}<tr><td>{{ r.roll_no }}</td><td><a href="{{ url_for('student_detail', sid=r.student_id) }}">{{ r.full_name }}</a></td><td class="bad">{{ r.pct }}%</td></tr>{% endfor %}</tbody></table>
+    {% else %}<p class="ok">No student is below 75% attendance.</p>{% endif %}</div>
+</div>
+<div class="noprint">
+  {% if session.role == 'Administrator' %}<a class="btn" href="{{ url_for('add_student') }}">+ Register New Student</a>{% endif %}
+  <a class="btn green" href="{{ url_for('attendance') }}">Mark Attendance</a>
+  <a class="btn grey" href="{{ url_for('marks') }}">Enter Marks</a>
+</div>
+{% endblock %}

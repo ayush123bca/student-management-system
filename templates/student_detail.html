@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ s.full_name }}</h1>
+<div class="card">
+  <div class="meta">
+    <div><span>Roll No.</span><b>{{ s.roll_no }}</b></div><div><span>Course</span><b>{{ s.course_name }}</b></div>
+    <div><span>Date of Birth</span><b>{{ s.dob or '-' }}</b></div><div><span>Email</span><b>{{ s.email or '-' }}</b></div>
+    <div><span>Phone</span><b>{{ s.phone or '-' }}</b></div><div><span>Status</span><b>{{ s.status }}</b></div>
+  </div>
+  <div class="noprint">
+    <a class="btn small" href="{{ url_for('result', sid=s.student_id) }}">Result Sheet</a>
+    {% if session.role == 'Administrator' %}<a class="btn small grey" href="{{ url_for('edit_student', sid=s.student_id) }}">Edit</a>{% endif %}
+    <a class="btn small grey" href="{{ url_for('students') }}">Back</a>
+  </div>
+</div>
+<div class="grid g2">
+  <div class="card"><h3>Attendance</h3>
+  {% if att %}<table><thead><tr><th>Subject</th><th>Present / Total</th><th>%</th></tr></thead><tbody>
+  {% for a in att %}<tr><td>{{ a.subject_name }}</td><td>{{ a.present }} / {{ a.total }}</td>
+  <td><span class="bar"><i class="{{ 'low' if a.pct < 75 }}" style="width:{{ a.pct }}%"></i></span>{{ a.pct }}%</td></tr>{% endfor %}</tbody></table>
+  {% else %}<p class="muted">No attendance recorded yet.</p>{% endif %}</div>
+  <div class="card"><h3>Marks</h3>
+  {% if mk %}<table><thead><tr><th>Subject</th><th>Exam</th><th>Marks</th></tr></thead><tbody>
+  {% for m in mk %}<tr><td>{{ m.subject_name }}</td><td>{{ m.exam_type }}</td><td>{{ '%g'|format(m.marks_obtained) }} / {{ '%g'|format(m.max_marks) }}</td></tr>{% endfor %}</tbody></table>
+  {% else %}<p class="muted">No marks entered yet.</p>{% endif %}</div>
+</div>
+{% endblock %}

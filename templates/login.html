@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Login - Student Management System{% endblock %}
+{% block content %}
+<div class="loginbox"><div class="card" style="padding:30px">
+  <h1 class="center">&#127891; Student Management System</h1>
+  <p class="muted center" style="margin-top:-8px">Sign in to manage students, attendance, marks and reports.</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="username">Username</label>
+    <input id="username" name="username" placeholder="Enter username" autofocus required>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" placeholder="Enter password" required>
+    <div style="margin-top:22px"><button class="btn" style="width:100%">Sign In</button></div>
+  </form>
+</div></div>
+{% endblock %}

@@ -1,0 +1,39 @@
+:root{--navy:#1f3a6e;--navy2:#2b4d8f;--gold:#f2b705;--bg:#eef1f7;--line:#d5dbe8;--text:#1c2333;--muted:#5b6479;--ok:#2e7d32;--bad:#c62828}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px}
+a{color:var(--navy2)}
+.nav{background:var(--navy);color:#fff;display:flex;align-items:center;padding:0 24px;min-height:56px;flex-wrap:wrap;gap:4px}
+.nav .brand{font-weight:700;font-size:18px;margin-right:26px;color:#fff;text-decoration:none}
+.nav a.link{color:#dfe7f7;text-decoration:none;padding:17px 12px 14px;border-bottom:3px solid transparent;font-size:14.5px}
+.nav a.link:hover{color:#fff}.nav a.link.on{color:#fff;border-bottom-color:var(--gold)}
+.nav .right{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:14px}
+.nav .right a{color:#dfe7f7}.nav button{background:transparent;border:1px solid #6f87b8;color:#fff;padding:6px 12px;border-radius:4px;cursor:pointer}
+.nav button:hover{background:var(--navy2)}
+.wrap{max-width:1150px;margin:0 auto;padding:26px 24px 50px}
+h1{margin:0 0 18px;font-size:24px;color:var(--navy)}h3{margin:0 0 12px;color:var(--navy)}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:20px}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.stat{background:#fff;border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:8px;padding:16px}
+.stat b{display:block;font-size:30px;color:var(--navy)}.stat span{color:var(--muted);font-size:14px}
+table{border-collapse:collapse;width:100%}th{background:var(--navy);color:#fff;text-align:left;padding:10px;font-size:13.5px}
+td{padding:9px 10px;border-bottom:1px solid #e3e7f0;font-size:14.5px}tbody tr:nth-child(even) td{background:#f6f8fc}
+.tablewrap{overflow-x:auto}
+label{display:block;font-weight:600;margin:14px 0 5px;font-size:13.5px}
+input,select{width:100%;padding:9px 11px;border:1px solid #b9c2d6;border-radius:5px;font-size:14.5px;background:#fff}
+input:focus,select:focus{outline:2px solid #9bb3e6;border-color:var(--navy2)}
+input[type=radio]{width:auto}
+.btn{display:inline-block;background:var(--navy);color:#fff;border:0;padding:10px 20px;border-radius:5px;font-size:14.5px;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--navy2)}.btn.green{background:var(--ok)}.btn.grey{background:#6b7487}.btn.red{background:var(--bad)}.btn.small{padding:5px 11px;font-size:13px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}.row>div{flex:1;min-width:160px}.row .auto{flex:0 0 auto;min-width:0}
+.form2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 20px}
+.flash{padding:11px 14px;border-radius:5px;margin-bottom:14px;border:1px solid}
+.flash.success{background:#e3f5e3;border-color:#9ccf9c}.flash.error{background:#fde8e8;border-color:#e6a1a1}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}.muted{color:var(--muted);font-size:13.5px}
+.inline{display:inline}.inline button{background:none;border:0;padding:0;color:var(--bad);cursor:pointer;font-size:inherit;text-decoration:underline}
+.loginbox{max-width:420px;margin:70px auto}.center{text-align:center}
+.errors{background:#fde8e8;border:1px solid #e6a1a1;border-radius:5px;padding:10px 16px;margin-bottom:12px}.errors ul{margin:0;padding-left:18px}
+.pill{display:inline-block;padding:2px 9px;border-radius:12px;font-size:12.5px;background:#e3f5e3;color:var(--ok)}
+.pill.Inactive{background:#fde8e8;color:var(--bad)}.pill.Passed{background:#e8eefb;color:var(--navy)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}.meta span{display:block;color:var(--muted);font-size:12.5px}
+.bar{background:#e3e7f0;border-radius:4px;height:8px;width:110px;display:inline-block;vertical-align:middle;margin-right:6px}.bar i{display:block;height:8px;border-radius:4px;background:var(--ok)}.bar i.low{background:var(--bad)}
+@media print{.nav,.noprint,.flash{display:none!important}body{background:#fff}.wrap{padding:0}.card{border:0;padding:0}}

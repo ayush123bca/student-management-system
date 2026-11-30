@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Result Sheet</h1>
+<div class="card" style="max-width:860px">
+  <div class="meta"><div><span>Name</span><b style="font-size:18px">{{ s.full_name }}</b></div><div><span>Roll No.</span><b>{{ s.roll_no }}</b></div>
+    <div><span>Course</span><b>{{ s.course_name }}</b></div><div><span>Exam</span><b>{{ exam }}</b></div></div>
+  <form method="get" class="noprint row" style="margin-bottom:14px"><div class="auto"><select name="exam">{% for e in exams %}<option {{ 'selected' if e == exam }}>{{ e }}</option>{% endfor %}</select></div><div class="auto"><button class="btn small">Show</button></div></form>
+  {% if rows %}
+  <table><thead><tr><th>Subject</th><th>Marks Obtained</th><th>Maximum</th><th>Attendance</th></tr></thead><tbody>
+  {% for r in rows %}<tr><td>{{ r.subject_name }}</td><td>{{ '%g'|format(r.mo) }}</td><td>{{ '%g'|format(r.mx) }}</td><td>{{ r.att ~ '%' if r.att is not none else '-' }}</td></tr>{% endfor %}
+  <tr><td><b>Total</b></td><td><b>{{ '%g'|format(total) }}</b></td><td><b>{{ '%g'|format(maximum) }}</b></td><td></td></tr></tbody></table>
+  <p style="margin-top:18px"><b>Percentage:</b> {{ '%.1f'|format(pct) }}% &nbsp;&nbsp; <b>Grade:</b> <span class="ok">{{ grade }}</span> &nbsp;&nbsp;
+  <b>Result:</b> <span class="{{ 'ok' if passed else 'bad' }}">{{ 'PASS' if passed else 'FAIL' }}</span></p>
+  <p class="muted">Pass rule used in this demo: at least 40% in every subject.</p>
+  {% else %}<p class="muted">No marks have been entered for this exam yet.</p>{% endif %}
+  <div class="noprint" style="margin-top:14px"><button class="btn" onclick="window.print()">Print Result Sheet</button>
+  <a class="btn grey" href="{{ url_for('student_detail', sid=s.student_id) }}">Back to Student</a></div>
+</div>
+{% endblock %}
